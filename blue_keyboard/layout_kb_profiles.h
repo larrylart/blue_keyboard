@@ -36,6 +36,7 @@
 #include "kb_layouts/kb_layout_CH_FR_WINLIN.h"
 #include "kb_layouts/kb_layout_TR_WINLIN.h"
 #include "kb_layouts/kb_layout_TR_MAC.h"
+#include "kb_layouts/kb_layout_PL.h"
 
 // tv layouts
 #include "kb_layouts/kb_layout_TV_SAMSUNG.h"
@@ -94,6 +95,12 @@ enum class KeyboardLayout : uint8_t
     TV_ROKU,
     TV_FIRETV,
 
+    // Added later. The number is saved in NVS: append new layouts here, so that
+    // layouts already saved by users keep their meaning.
+    // A new TV layout also has to be added to isTvLayout().
+    PL_WIN,
+    PL_LINUX,
+
     // sentinel — END OF RECORDS
     _END_INDEX	
 };
@@ -133,6 +140,8 @@ inline const char* layoutName(KeyboardLayout id)
         case KeyboardLayout::CH_FR_WINLIN:return "LAYOUT_CH_FR_WINLIN";
         case KeyboardLayout::TR_WINLIN:   return "LAYOUT_TR_WINLIN";
         case KeyboardLayout::TR_MAC:      return "LAYOUT_TR_MAC";
+        case KeyboardLayout::PL_WIN:      return "LAYOUT_PL_WIN";
+        case KeyboardLayout::PL_LINUX:    return "LAYOUT_PL_LINUX";
 
 		// tvs
         case KeyboardLayout::TV_SAMSUNG: return "LAYOUT_TV_SAMSUNG";
@@ -194,6 +203,9 @@ static inline const KbMapEntry* getLayoutMap(KeyboardLayout lay, uint16_t& count
     case KeyboardLayout::TR_WINLIN: return kb_get_TR_WINLIN_map(count);
     case KeyboardLayout::TR_MAC:    return kb_get_TR_MAC_map(count);
 
+    case KeyboardLayout::PL_WIN:   return kb_get_PL_WIN_map(count);
+    case KeyboardLayout::PL_LINUX: return kb_get_PL_LINUX_map(count);
+
 	// tv
     case KeyboardLayout::TV_SAMSUNG: return kb_get_TV_SAMSUNG_map(count);
     case KeyboardLayout::TV_LG:      return kb_get_TV_LG_map(count);
@@ -214,7 +226,8 @@ static inline const KbMapEntry* getLayoutMap(KeyboardLayout lay, uint16_t& count
 
 static inline bool isTvLayout(KeyboardLayout lay)
 {
-    return( ((uint8_t)lay) > (uint8_t) KeyboardLayout::_START_TV );
+    const uint8_t v = (uint8_t)lay;
+    return( (v > (uint8_t) KeyboardLayout::_START_TV) && (v <= (uint8_t) KeyboardLayout::TV_FIRETV) );
 }
 
 // If TV layout is active, remap standard consumer usages to brand-specific ones

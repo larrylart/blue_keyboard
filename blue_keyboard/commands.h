@@ -182,6 +182,8 @@ static inline bool setLayoutByName(const String& raw)
 	else if(full == "LAYOUT_CH_FR_WINLIN") m_nKeyboardLayout = KeyboardLayout::CH_FR_WINLIN;
 	else if(full == "LAYOUT_TR_WINLIN") m_nKeyboardLayout = KeyboardLayout::TR_WINLIN;
 	else if(full == "LAYOUT_TR_MAC") m_nKeyboardLayout = KeyboardLayout::TR_MAC;  
+	else if(full == "LAYOUT_PL_WIN") m_nKeyboardLayout = KeyboardLayout::PL_WIN;
+	else if(full == "LAYOUT_PL_LINUX") m_nKeyboardLayout = KeyboardLayout::PL_LINUX;
 	else return false;
 
 	saveLayoutToNVS(m_nKeyboardLayout);
