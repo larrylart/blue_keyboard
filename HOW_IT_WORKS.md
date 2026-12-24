@@ -107,6 +107,7 @@ Keyboard layout correctness is handled **on the dongle**, not in the app.
 - Separate variants exist for:
   - `WINLIN` (Windows / Linux)
   - `MAC` (macOS)
+  - `WIN` and `LINUX`, where the two differ (Polish)
 
 This avoids unreliable ASCII typing and fixes layout-specific characters such as `@`, `"`, `€`, `#`, `~`, etc.
 
